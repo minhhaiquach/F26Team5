@@ -58,6 +58,16 @@ describe("Hotbar", () => {
     player = new Player(0, 0);
   });
 
+  it("does not bring a wiped party back with a potion from a quick slot", () => {
+    const inventory = new PlayerInventory(PLAYER_BAG_SIZE);
+    inventory.add(potion(), 2);
+    player.party.members.forEach((member) => { member.health = 0; });
+
+    expect(useQuickSlot(inventory, player, 0)).toBe(false);
+    expect(player.isDead()).toBe(true);
+    expect(getQuickSlots(inventory)[0].quantity).toBe(2);
+  });
+
   it("counts each kind of consumable once, in bag order", () => {
     player.inventory.add(createCatalogItem("RelicBrush"));
     player.inventory.add(potion(), 5);
