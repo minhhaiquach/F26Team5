@@ -1120,8 +1120,9 @@ function mousePressed() {
     editorMousePressed();
     return false;
   }
-  if (debugMenu.open || activeShop.isActive() || activeTraining.isActive()) {
-    return false; // the menu is keyboard only; keep clicks off the HUD behind it
+  const trading = activeShop.isActive() || activeTraining.isActive();
+  if (areClicksBlocked(debugMenu.open, trading, game.isMenuOpen())) {
+    return false;
   }
   const pointer = canvasPointer();
   if ((game.isPlaying() || game.isMenuOpen()) && uiPointInRect(pointer.x, pointer.y, MENU_BUTTON)) {

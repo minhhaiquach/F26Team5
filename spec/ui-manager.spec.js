@@ -109,6 +109,18 @@ describe("Hotbar", () => {
   });
 });
 
+describe("Clicks behind a trading screen", () => {
+  it("are blocked while the debug menu or a shop or lessons screen takes input", () => {
+    expect(areClicksBlocked(true, false, false)).toBe(true);
+    expect(areClicksBlocked(false, true, false)).toBe(true);
+    expect(areClicksBlocked(false, false, false)).toBe(false);
+  });
+
+  it("reach the game menu that switching away opens over a shop", () => {
+    expect(areClicksBlocked(false, true, true)).toBe(false);
+  });
+});
+
 describe("Menu summaries", () => {
   it("splits a member's stats into base, levels, relics and buffs that add up", () => {
     const player = new Player(0, 0);
