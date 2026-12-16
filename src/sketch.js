@@ -790,6 +790,16 @@ function drawRunWorld(run, advanceDeathFades) {
   pop();
 }
 
+// Where the player's hitbox is on the screen.
+function playerScreenBox(player) {
+  return {
+    x: (player.pos.x - camera.x) * WORLD_ZOOM,
+    y: (player.pos.y - camera.y) * WORLD_ZOOM,
+    w: player.length * WORLD_ZOOM,
+    h: player.width * WORLD_ZOOM
+  };
+}
+
 // Draws the HUD, which stays fixed on the screen however the camera moves.
 function drawRunHud(run) {
   const { player, room } = run;
@@ -797,12 +807,18 @@ function drawRunHud(run) {
   // the hotbar makes way for anything that talks or trades at the bottom of the screen
   const talking = activeDialogue.isActive() || activeShop.isActive() || activeTraining.isActive();
   if ((game.isPlaying() || game.isDead()) && !talking) {
+    // see-through while the player is behind it, such as at a door in the bottom wall
+    push();
+    if (isUnderHotbar(playerScreenBox(player))) {
+      drawingContext.globalAlpha = 0.35;
+    }
     drawHotbar(player, {
       members: MEMBER_ACTIONS.map((a) => bindings.getKeyName(a)),
       skill: bindings.getKeyName("elementalSkill"),
       burst: bindings.getKeyName("elementalBurst"),
       quick: QUICK_ACTIONS.map((a) => bindings.getKeyName(a))
     });
+    pop();
   }
   drawShrineBuff(player);
   drawGoldHud(player.inventory);

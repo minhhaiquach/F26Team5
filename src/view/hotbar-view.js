@@ -32,9 +32,11 @@ function drawHotbarWeapon(box, member) {
   }
 }
 
-// The skill and burst boxes: the element icon, how ready it is and the ability's name.
-function drawHotbarAbility(box, member, key, name, label, ready) {
+// The skill and burst boxes: the element icon, how ready it is and the ability's name. shade draws
+// the cooldown or energy over the wood, under the words.
+function drawHotbarAbility(box, member, key, name, label, ready, shade) {
   drawWoodBox(box, ready);
+  shade();
   push();
   drawElementIcon(member.element, box.x + box.w / 2, box.y + 14, 18);
   noStroke();
@@ -71,22 +73,23 @@ function drawHotbarSkill(box, member, key) {
   const { skill } = CHARACTER_ABILITIES[member.id];
   const wait = member.skillCooldown;
   drawHotbarAbility(box, member, key, skill.name,
-    wait > 0 ? Math.ceil(wait / 60) + "s" : "Ready", wait === 0);
-  drawCooldownSweep(box, wait / skill.cooldown);
+    wait > 0 ? Math.ceil(wait / 60) + "s" : "Ready", wait === 0,
+    () => drawCooldownSweep(box, wait / skill.cooldown));
 }
 
 function drawHotbarBurst(box, member, key) {
   const { burst } = CHARACTER_ABILITIES[member.id];
   const ready = member.energy >= burst.cost;
-  drawHotbarAbility(box, member, key, burst.name,
-    ready ? "Ready" : Math.floor(member.energy) + "/" + burst.cost, ready);
   // energy fills the box from the bottom
   const filled = Math.min(1, member.energy / burst.cost);
-  push();
-  noStroke();
-  fill(...getElementColor(member.element), 80);
-  rect(box.x + 2, box.y + 2 + (box.h - 4) * (1 - filled), box.w - 4, (box.h - 4) * filled, 4);
-  pop();
+  drawHotbarAbility(box, member, key, burst.name,
+    ready ? "Ready" : Math.floor(member.energy) + "/" + burst.cost, ready, () => {
+      push();
+      noStroke();
+      fill(...getElementColor(member.element), 80);
+      rect(box.x + 2, box.y + 2 + (box.h - 4) * (1 - filled), box.w - 4, (box.h - 4) * filled, 4);
+      pop();
+    });
 }
 
 function drawHotbarMember(box, party, index, key) {

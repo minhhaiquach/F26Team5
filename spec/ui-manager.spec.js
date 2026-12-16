@@ -82,6 +82,12 @@ describe("Hotbar", () => {
     expect(useQuickSlot(player.inventory, player, 2)).toBe(false);
   });
 
+  it("knows when something on screen is behind it", () => {
+    expect(isUnderHotbar({ x: 624, y: 660, w: 32, h: 32 })).toBe(true);
+    expect(isUnderHotbar({ x: 624, y: 340, w: 32, h: 32 })).toBe(false);
+    expect(isUnderHotbar({ x: 40, y: 660, w: 32, h: 32 })).toBe(false);
+  });
+
   it("answers clicks on the party keys and quick slots only", () => {
     const layout = hotbarLayout();
     const middle = (box) => [box.x + box.w / 2, box.y + box.h / 2];

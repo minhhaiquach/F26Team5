@@ -118,6 +118,13 @@ function hotbarLayout() {
   };
 }
 
+// True when a box on the screen, such as where the player stands, is under or close to the hotbar,
+// so it can be drawn see-through.
+function isUnderHotbar(box, margin = 24) {
+  return box.x < HOTBAR.x + HOTBAR.w + margin && HOTBAR.x - margin < box.x + box.w
+    && box.y + box.h > HOTBAR.y - margin;
+}
+
 // What a click at (x, y) on the hotbar means: { type: "member" | "quick", index }, or null.
 function hotbarActionAt(x, y) {
   const layout = hotbarLayout();

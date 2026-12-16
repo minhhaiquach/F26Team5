@@ -61,7 +61,7 @@ function drawPartyColumn(player, index) {
   textSize(13);
   textAlign(RIGHT, TOP);
   columns.forEach(([label], i) => {
-    fill(...PALETTE.woodDark);
+    fill(...PALETTE.silver);
     text(label, columnX(i), y + 180);
   });
   getStatBreakdown(member).forEach((row, r) => {
