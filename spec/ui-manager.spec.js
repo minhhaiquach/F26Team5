@@ -115,15 +115,6 @@ describe("Menu summaries", () => {
     expect(getBuffLines(player).length).toBe(1);
   });
 
-  it("reads Chaos Spire stars whatever is or is not stored", () => {
-    const stars = (story) => getSpireStars(story).map((floor) => floor.stars);
-
-    expect(stars(undefined)).toEqual([0, 0, 0]);
-    expect(stars({ spire: {} })).toEqual([0, 0, 0]);
-    expect(stars({ spire: { 1: 9, 2: 4 } })).toEqual([9, 4, 0]);
-    expect(stars({ spire: { floor1: 3, 2: "many", 3: 99 } })).toEqual([3, 0, 9]);
-  });
-
   it("puts level and set progress in a relic's tooltip", () => {
     const player = new Player(0, 0);
     const relic = new ArtifactItem(

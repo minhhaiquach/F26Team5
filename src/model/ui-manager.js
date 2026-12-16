@@ -18,8 +18,6 @@ const HOTBAR = Object.freeze({ x: 335, y: 636, w: 610, h: 76 });
 const TOOLTIP = Object.freeze({ w: 290, line: 19, padding: 10 });
 
 const QUICK_SLOT_COUNT = 3;
-const SPIRE_FLOORS = 3;
-const SPIRE_FLOOR_STARS = 9; // three chambers of three stars
 
 class UIManager {
   constructor() {
@@ -187,17 +185,4 @@ function getBuffLines(player) {
       + Math.ceil(player.shrineBuff.frames / 60) + "s");
   }
   return lines;
-}
-
-// The best stars of each Chaos Spire floor, from storyProgress.spire (floor -> stars). Anything
-// missing or odd counts as no stars.
-function getSpireStars(storyProgress) {
-  const spire = (storyProgress && storyProgress.spire) || {};
-  return Array.from({ length: SPIRE_FLOORS }, (_, i) => {
-    const floor = i + 1;
-    const stored = Number(spire[floor] !== undefined ? spire[floor] : spire["floor" + floor]);
-    const stars = Number.isFinite(stored)
-      ? Math.min(SPIRE_FLOOR_STARS, Math.max(0, Math.floor(stored))) : 0;
-    return { floor, stars };
-  });
 }

@@ -139,10 +139,12 @@ function drawMapTab(run) {
   if (!story.mainRunCleared) {
     text("Locked. Beat the Archmage to open it.", 670, 266);
   } else {
-    getSpireStars(story).forEach(({ floor, stars }, i) => {
-      text("Floor " + floor + "   " + "★".repeat(stars) + "☆".repeat(SPIRE_FLOOR_STARS - stars),
+    SPIRE_FLOORS.forEach((def, i) => {
+      const stars = getSpireStars(story, i + 1);
+      text("Floor " + (i + 1) + "   " + "★".repeat(stars) + "☆".repeat(SPIRE_MAX_STARS - stars),
         670, 266 + i * 34);
     });
+    text("Enter it from the first region.", 670, 376);
   }
   pop();
 }
