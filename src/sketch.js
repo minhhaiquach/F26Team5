@@ -1087,6 +1087,7 @@ function handleInventoryKey(keyCode) {
       inventoryCursorSlot(inventory, member, ui.cursor), member);
   }
   // the keyboard takes over from the mouse, and the box describes the item under the cursor
+  ui.hover(-1);
   inventorySelection = null;
   inventoryDrag = null;
   inventoryInfoLines = [];
