@@ -1194,7 +1194,7 @@ describe("Spin attack", function () {
     player.takeDamage(1, right());
     expect(player.isCharging()).toBe(false);
     chargeToFull();
-    player.swapCharacter(1);
+    player.swapCharacter(0);
     expect(player.isCharging()).toBe(false);
   });
 
