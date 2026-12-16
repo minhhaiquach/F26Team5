@@ -402,7 +402,24 @@ describe("Saving everything", function () {
     generateDungeonFor(overworld.index, { seed, screenX: 320, screenY: 160 });
 
   // A version 3 save exactly as the game before version 4 wrote it.
-  const VERSION_3_SAVE = '{"version":3,"stage":0,"house":null,"player":{"x":800,"y":960,"facing":"down","modelName":"Tall","appearance":{"body":"#f0d0b0","eyes":"#0078f8","shirt":"#0058f8","pants":"#503000"}},"party":{"active":0,"members":[{"id":"pyra","health":8,"energy":0,"weapon":{"kind":"weapon","name":"Fireballer"},"artifacts":{"trowel":null,"brush":null,"lantern":null,"skull":null}},{"id":"frost","health":10,"energy":0,"weapon":{"kind":"weapon","name":"DefaultSword"},"artifacts":{"trowel":null,"brush":null,"lantern":null,"skull":null}},{"id":"volt","health":8,"energy":0,"weapon":{"kind":"weapon","name":"Dreamcatcher"},"artifacts":{"trowel":null,"brush":null,"lantern":null,"skull":null}}]},"entrySpot":{"x":808,"y":968},"houseReturn":null,"bag":[{"item":{"kind":"consumable","id":"health-potion","name":"Small Health Potion","value":0,"maxStackSize":5,"healthRestore":2,"description":"A small restorative potion."},"quantity":2},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"gold":120,"dungeonSeeds":[1878366266,4160515083,1786934273],"storyProgress":{"bossesBeaten":[0],"mainRunCleared":false,"spire":{}},"unlockedRegions":[0,1],"waypoint":0,"chestsSinceRare":0,"stats":{"roomsCleared":0,"kills":7,"bestItem":null},"talked":[]}';
+  const VERSION_3_SAVE = [
+    '{"version":3,"stage":0,"house":null,"player":{"x":800,"y":960,"facing":"down",',
+    '"modelName":"Tall","appearance":{"body":"#f0d0b0","eyes":"#0078f8","shirt":"#0058f8",',
+    '"pants":"#503000"}},"party":{"active":0,"members":[{"id":"pyra","health":8,"energy":0,',
+    '"weapon":{"kind":"weapon","name":"Fireballer"},"artifacts":{"trowel":null,"brush":null,',
+    '"lantern":null,"skull":null}},{"id":"frost","health":10,"energy":0,',
+    '"weapon":{"kind":"weapon","name":"DefaultSword"},"artifacts":{"trowel":null,"brush":null,',
+    '"lantern":null,"skull":null}},{"id":"volt","health":8,"energy":0,',
+    '"weapon":{"kind":"weapon","name":"Dreamcatcher"},"artifacts":{"trowel":null,"brush":null,',
+    '"lantern":null,"skull":null}}]},"entrySpot":{"x":808,"y":968},"houseReturn":null,',
+    '"bag":[{"item":{"kind":"consumable","id":"health-potion","name":"Small Health Potion",',
+    '"value":0,"maxStackSize":5,"healthRestore":2,"description":"A small restorative potion."},',
+    '"quantity":2},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],',
+    '"gold":120,"dungeonSeeds":[1878366266,4160515083,1786934273],',
+    '"storyProgress":{"bossesBeaten":[0],"mainRunCleared":false,"spire":{}},',
+    '"unlockedRegions":[0,1],"waypoint":0,"chestsSinceRare":0,"stats":{"roomsCleared":0,',
+    '"kills":7,"bestItem":null},"talked":[]}'
+  ].join("");
 
   function makeStorage() {
     const data = {};
@@ -503,6 +520,18 @@ describe("Saving everything", function () {
     quitAndContinue();
     expect(run.travelTo(0)).toBe(true);
     expect(run.travelTo(1)).toBe(true);
+  });
+
+  // Opened chests and taken keys are named by room and place, so this has to hold.
+  it("builds the same chests and keys from the same seed", function () {
+    const contents = (stage) => generateDungeonFor(stage, { seed: 20, screenX: 320, screenY: 160 })
+      .rooms.map((room) => ({
+        chests: room.chests.map((c) => [c.x, c.y, c.lockColor]),
+        keys: room.items.filter((d) => d.item instanceof Key).map((d) => [d.x, d.y, d.item.color])
+      }));
+    for (let stage = 0; stage < DUNGEON_DEFINITIONS.length; stage++) {
+      expect(contents(stage)).toEqual(contents(stage));
+    }
   });
 
   it("keeps a chest shut for good once opened, and the loot left on the floor", function () {
