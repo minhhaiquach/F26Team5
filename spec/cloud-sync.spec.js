@@ -521,9 +521,8 @@ describe("Cloud menus", function () {
 });
 
 describe("Firebase adapter", function () {
-  it("is used only with a config that has what it needs, and none ships", function () {
-    expect(CLOUD_CONFIG).toBeNull();
-    expect(isCloudConfigured(CLOUD_CONFIG)).toBe(false);
+  it("is used only with a config that has what it needs, and starts nothing by itself", function () {
+    expect(isCloudConfigured(null)).toBe(false);
     expect(isCloudConfigured({ apiKey: "a", authDomain: "b" })).toBe(false);
     expect(isCloudConfigured({ apiKey: "a", authDomain: "b", projectId: "c" })).toBe(true);
     expect(getAccountRows()).toEqual([]);

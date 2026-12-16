@@ -52,8 +52,9 @@ function hashText(text) {
 }
 
 // A storage holding one value, so the game's own loaders can check a text from anywhere.
+// Writes are dropped, so a loader that stores what it migrated still works.
 function textStorage(text) {
-  return { getItem: () => text };
+  return { getItem: () => text, setItem: () => {}, removeItem: () => {} };
 }
 
 // The three texts the browser keeps, as { save, profile, settings }, each a string or null.
