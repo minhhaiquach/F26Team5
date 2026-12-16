@@ -88,6 +88,11 @@ function setAppearanceColor(appearance, part, hex) {
   return result;
 }
 
+// The look of one party member: the party's shared look with their color as the shirt.
+function getCharacterAppearance(appearance, color) {
+  return setAppearanceColor(appearance, "shirt", color);
+}
+
 // RGB color of one part, as [r, g, b].
 function getAppearanceColor(appearance, part) {
   return hexToRgb(makeAppearance(appearance)[part]);
