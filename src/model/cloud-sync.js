@@ -89,9 +89,9 @@ function profileFromText(text) {
   }
 }
 
-// Checks three texts with the game's loaders and describes them. save, profile and settings come out
-// cleaned (and migrated), ready to store. unreadable means a save or profile is there that this
-// version cannot read, and it is then never uploaded or counted as nothing.
+// Checks three texts with the game's loaders and describes them. save, profile and settings come
+// out cleaned (and migrated), ready to store. unreadable means a save or profile is there that
+// this version cannot read, and it is then never uploaded or counted as nothing.
 function inspectGame(texts) {
   const data = texts.save === null ? null : loadSave(textStorage(texts.save));
   const profile = profileFromText(texts.profile);
@@ -221,7 +221,8 @@ class CloudSync {
     this.now = now;
     this.adapter = null;
     this.user = null; // { uid, name }, kept in memory only
-    this.status = "guest"; // guest, checking, synced, pending, offline, refused, waiting, asking, paused, blocked
+    // guest, checking, synced, pending, offline, refused, waiting, asking, paused or blocked
+    this.status = "guest";
     this.loaded = false; // the cloud's progress was taken since the last upload, to tell the player
     this.reason = null; // why it is asking or blocked
     this.question = null;
@@ -466,7 +467,8 @@ class CloudSync {
     if (settings !== local.settings && this.canApply()) {
       this.replaceLocal({ settings });
     }
-    this.agree(user, rev, { hash: local.hash, settingsHash: hashText(canonicalText(JSON.parse(settings))) });
+    const settingsHash = hashText(canonicalText(JSON.parse(settings)));
+    this.agree(user, rev, { hash: local.hash, settingsHash });
   }
 
   pull(user, cloud, local, settingsFrom) {
@@ -526,7 +528,8 @@ class CloudSync {
       return false;
     }
     // other tabs reload only over progress, not over a setting
-    const progress = ["save", "profile"].some((name) => name in texts && texts[name] !== before[name]);
+    const progress = ["save", "profile"]
+      .some((name) => name in texts && texts[name] !== before[name]);
     if (progress) {
       this.generation++;
       this.writeBase({ generation: this.generation });

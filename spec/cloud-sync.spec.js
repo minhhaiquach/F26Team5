@@ -561,7 +561,8 @@ describe("Firebase adapter", function () {
   it("loads the pinned compat scripts in order and starts the app", async function () {
     const { state, firebase } = fakeFirebase(null);
     const loaded = [];
-    await createFirebaseAdapter({ projectId: "p" }, async (url) => loaded.push(url), () => firebase);
+    const load = async (url) => loaded.push(url);
+    await createFirebaseAdapter({ projectId: "p" }, load, () => firebase);
     expect(loaded).toEqual(["app", "auth", "firestore"].map((name) =>
       "https://www.gstatic.com/firebasejs/13.5.1/firebase-" + name + "-compat.js"));
     expect(state.apps).toEqual([{ projectId: "p" }]);

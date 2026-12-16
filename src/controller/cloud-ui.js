@@ -125,7 +125,8 @@ function cloudSignIn() {
       "auth/unauthorized-domain": "This site is not on the Firebase authorized domains list.",
       "auth/network-request-failed": "Could not reach Google. Check the connection."
     };
-    cloudMessage = texts[error.code] || "Sign-in did not work (" + (error.code || error.message) + ").";
+    const why = error.code || error.message;
+    cloudMessage = texts[error.code] || "Sign-in did not work (" + why + ").";
     cloudGame.refresh();
   });
 }

@@ -80,7 +80,8 @@ function makeFirebaseAdapter(firebase) {
 }
 
 // Loads the scripts, one after another, and starts Firebase with the config.
-async function createFirebaseAdapter(config, load = loadScript, getFirebase = () => window.firebase) {
+async function createFirebaseAdapter(config, load = loadScript,
+  getFirebase = () => window.firebase) {
   for (const url of FIREBASE_SCRIPTS) {
     await load(url);
   }
