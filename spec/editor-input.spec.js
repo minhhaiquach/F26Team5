@@ -581,4 +581,11 @@ describe("The editor in the game", function () {
     item.action();
     expect(opened).toBe(1);
   });
+
+  it("shows the hotbar in Play Test, for the skill and burst it plays with", function () {
+    const game = new Game();
+    expect(game.showsHotbar()).toBe(false);
+    game.openEditor();
+    expect(game.showsHotbar()).toBe(true);
+  });
 });

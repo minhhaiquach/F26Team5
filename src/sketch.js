@@ -806,7 +806,7 @@ function drawRunHud(run) {
   drawPartyHud(player, MEMBER_ACTIONS.map((a) => bindings.getKeyName(a)));
   // the hotbar makes way for anything that talks or trades at the bottom of the screen
   const talking = activeDialogue.isActive() || activeShop.isActive() || activeTraining.isActive();
-  if ((game.isPlaying() || game.isDead()) && !talking) {
+  if (game.showsHotbar() && !talking) {
     // see-through while the player is behind it, such as at a door in the bottom wall
     push();
     if (isUnderHotbar(playerScreenBox(player))) {
