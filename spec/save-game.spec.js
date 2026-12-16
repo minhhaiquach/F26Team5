@@ -463,7 +463,8 @@ describe("Saving everything", function () {
 
   function findKey(dungeon) {
     const room = dungeon.rooms.find((r) => r.items.some((d) => d.item instanceof Key));
-    return { room, drop: room === undefined ? undefined : room.items.find((d) => d.item instanceof Key) };
+    const drop = room && room.items.find((d) => d.item instanceof Key);
+    return { room, drop };
   }
 
   const keysHeld = () => run.player.inventory.slots.filter(
@@ -483,8 +484,8 @@ describe("Saving everything", function () {
 
   beforeEach(function () {
     storage = makeStorage();
-    run = new Run(null, PLAYER_MODEL_NAMES[0], makeAppearance(), createOverworlds(320, 160), factory,
-      new FinalRoom(320, 160));
+    run = new Run(null, PLAYER_MODEL_NAMES[0], makeAppearance(), createOverworlds(320, 160),
+      factory, new FinalRoom(320, 160));
     run.dungeonSeeds = [20, 21, 22]; // the same dungeons every time
   });
 
@@ -505,7 +506,7 @@ describe("Saving everything", function () {
     expect(run.autosavePending).toBe(true);
   });
 
-  it("keeps a boss beaten after a quit: the next region opens and the door is still there", function () {
+  it("keeps a boss beaten after a quit, with the next region and the door open", function () {
     killBoss();
     quitAndContinue();
     expect(run.storyProgress.bossesBeaten).toEqual([0]);
@@ -541,13 +542,15 @@ describe("Saving everything", function () {
     expect(run.openChest(chest)).toBe(true);
     expect(run.autosavePending).toBe(true);
     const gear = room.items.filter((d) => !(d.item instanceof Gold)).map((d) => d.item.name);
-    const gold = room.items.filter((d) => d.item instanceof Gold).reduce((sum, d) => sum + d.quantity, 0);
+    const gold = room.items.filter((d) => d.item instanceof Gold)
+      .reduce((sum, d) => sum + d.quantity, 0);
     expect(gear.length).toBe(2);
     expect(gold).toBeGreaterThan(0);
 
     quitAndContinue();
     expect(run.player.inventory.gold).toBe(gold);
-    const bag = run.player.inventory.slots.filter((s) => !s.empty).map((s) => s.inspect().item.name);
+    const bag = run.player.inventory.slots.filter((s) => !s.empty)
+      .map((s) => s.inspect().item.name);
     expect(bag.sort()).toEqual(gear.sort());
 
     const again = findChestAt(enterFirstDungeon(), room.id);
@@ -592,8 +595,10 @@ describe("Saving everything", function () {
     goTo(room);
     pickUp(drop);
     const inventory = run.player.inventory;
-    const slot = inventory.slots.map((s) => s.inspect()).find((held) => held && held.item instanceof Key);
-    dropInventorySlot(inventory, run.player, run.room, { item: slot.item, quantity: 1, kind: "bag" });
+    const slot = inventory.slots.map((s) => s.inspect())
+      .find((held) => held && held.item instanceof Key);
+    dropInventorySlot(inventory, run.player, run.room,
+      { item: slot.item, quantity: 1, kind: "bag" });
     expect(keysHeld()).toBe(0);
 
     quitAndContinue();

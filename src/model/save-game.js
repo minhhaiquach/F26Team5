@@ -436,7 +436,8 @@ function validateSave(data) {
 // A new run, put back where the save left it, or null when the save is not one that can be loaded.
 // overworlds, dungeonFactory, finalRoom and profile are what a new run gets (see startRun in
 // sketch.js).
-function runFromSave(saveData, overworlds, dungeonFactory = null, finalRoom = null, profile = null) {
+function runFromSave(saveData, overworlds, dungeonFactory = null, finalRoom = null,
+  profile = null) {
   const data = migrateSave(saveData);
   if (!validateSave(data) || overworlds[data.stage] === undefined) {
     return null;
