@@ -41,7 +41,7 @@ class Game {
       return PLAYER_MODEL_NAMES;
     }
     if (this.isCustomizing()) {
-      return APPEARANCE_PARTS; // the rows of the character creator, top to bottom
+      return CUSTOMIZE_PARTS; // the rows of the character creator, top to bottom
     }
     return [];
   }

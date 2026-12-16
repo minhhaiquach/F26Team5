@@ -464,8 +464,8 @@ describe("Choosing with the highlight", function () {
   it("has the parts of the look as its rows in the character creator, and nothing to pick there", function () {
     game.confirmMenuChoice();
     expect(game.isCustomizing()).toBe(true);
-    expect(game.getMenuChoices()).toEqual(APPEARANCE_PARTS);
-    expect(game.getHighlightedChoice()).toBe(APPEARANCE_PARTS[0]);
+    expect(game.getMenuChoices()).toEqual(CUSTOMIZE_PARTS);
+    expect(game.getHighlightedChoice()).toBe(CUSTOMIZE_PARTS[0]);
     expect(game.confirmMenuChoice()).toBe(false);
     expect(game.isCustomizing()).toBe(true);
   });
@@ -473,23 +473,23 @@ describe("Choosing with the highlight", function () {
   it("moves between the rows of the character creator, wrapping round", function () {
     game.confirmMenuChoice();
     game.moveMenuCursor(1);
-    expect(game.getHighlightedChoice()).toBe(APPEARANCE_PARTS[1]);
+    expect(game.getHighlightedChoice()).toBe(CUSTOMIZE_PARTS[1]);
     game.moveMenuCursor(-1);
     game.moveMenuCursor(-1);
-    expect(game.getHighlightedChoice()).toBe(APPEARANCE_PARTS[APPEARANCE_PARTS.length - 1]);
+    expect(game.getHighlightedChoice()).toBe(CUSTOMIZE_PARTS[CUSTOMIZE_PARTS.length - 1]);
   });
 
   it("steps the highlighted part's color, and only that part", function () {
     game.confirmMenuChoice();
-    game.moveMenuCursor(2); // shirt
+    game.moveMenuCursor(2); // pants
     const before = { ...game.appearance };
     expect(game.cycleHighlightedColor(1)).toBe(true);
-    expect(game.appearance.shirt).toBe(APPEARANCE_PALETTES.shirt[(getPaletteIndex(before, "shirt") + 1) % APPEARANCE_PALETTES.shirt.length]);
-    for (const part of ["body", "eyes", "pants"]) {
+    expect(game.appearance.pants).toBe(APPEARANCE_PALETTES.pants[(getPaletteIndex(before, "pants") + 1) % APPEARANCE_PALETTES.pants.length]);
+    for (const part of ["body", "eyes", "shirt"]) {
       expect(game.appearance[part]).toBe(before[part]);
     }
     game.cycleHighlightedColor(-1);
-    expect(game.appearance.shirt).toBe(before.shirt);
+    expect(game.appearance.pants).toBe(before.pants);
   });
 
   it("does not change colors anywhere but the character creator", function () {

@@ -334,7 +334,7 @@ function drawCustomizeMenu(game) {
 
   // One row per part: its name, then its color strip (or the hex field while typing into it).
   const rows = CUSTOMIZE_ROWS;
-  APPEARANCE_PARTS.forEach((part, i) => {
+  CUSTOMIZE_PARTS.forEach((part, i) => {
     const selected = i === game.menuIndex;
     const y = rows.firstY + i * rows.gap;
     beginMenuCard(rows.x, y, rows.w, rows.h, accent, selected);
