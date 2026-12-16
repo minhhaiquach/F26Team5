@@ -116,7 +116,7 @@ function inspectGame(texts) {
     settingsHash: hashText(canonicalText(settings)),
     // what the chooser shows
     hasSave: data !== null,
-    savedAt: data !== null && Number.isFinite(data.updatedAt) ? data.updatedAt : null,
+    savedAt: data !== null && data.updatedAt > 0 ? data.updatedAt : null, // 0 means not recorded
     bosses: data === null ? 0 : data.storyProgress.bossesBeaten.length,
     archmage: data !== null && data.storyProgress.mainRunCleared,
     gold: data === null ? 0 : data.gold,

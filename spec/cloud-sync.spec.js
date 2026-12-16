@@ -396,6 +396,20 @@ describe("Cloud sync", function () {
     });
   });
 
+  it("takes a version 3 save from the cloud, converted", async function () {
+    const a = await syncedBrowser();
+    const old = JSON.parse(saveText(33));
+    old.version = 3;
+    for (const key of ["updatedAt", "openedChests", "takenKeys", "loot", "completionPending"]) {
+      delete old[key];
+    }
+    const rev = server.docs.ann.rev + 1;
+    server.docs.ann = { ...server.docs.ann, rev, save: JSON.stringify(old) };
+    await a.sync.sync();
+    expect(a.gold()).toBe(33);
+    expect(JSON.parse(a.storage.getItem(SAVE_KEY)).version).toBe(SAVE_VERSION);
+  });
+
   describe("cloud data is not trusted", function () {
     const bad = {
       "not JSON": { save: "{nope" },
@@ -461,6 +475,7 @@ describe("Cloud sync", function () {
       { save: JSON.stringify({ ...data, updatedAt }), profile: null, settings: null });
     expect(at(1).hash).toBe(at(2).hash);
     expect(at(2).savedAt).toBe(2);
+    expect(at(0).savedAt).toBeNull(); // a converted save has no time to show
   });
 
   describe("settings", function () {
