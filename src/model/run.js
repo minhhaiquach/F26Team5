@@ -641,8 +641,10 @@ class Run {
       }
       const slashed = swing !== null && orb.isInReach(this.player.getCenter())
         && rectsOverlap(swing, orb.getBounds());
-      if ((slashed || waves.some((w) => rectsOverlap(w.getBounds(), orb.getBounds())))
-          && orb.sendBack()) {
+      // The wave is too wide to aim, so it leaves cursed orbs alone: sent back, they heal.
+      const washed = orb.kind !== "cursed"
+        && waves.some((w) => rectsOverlap(w.getBounds(), orb.getBounds()));
+      if ((slashed || washed) && orb.sendBack()) {
         this.sounds.push("hit");
       }
     }

@@ -260,6 +260,16 @@ describe("Water reactions", function () {
       step({}, 12);
       expect(orb.reflected).toBe(true);
     });
+
+    it("lets a cursed orb go by, which would heal its owner if sent back", function () {
+      const owner = ahead(150);
+      const orb = new MirrorOrb(260, 208, new p5.Vector(-1, 0), 1, 1, owner,
+        { speed: 4, damage: 1, heal: 5 }, "cursed");
+      run.enemyProjectiles.push(orb);
+      step({ skill: true });
+      step({}, 12);
+      expect(orb.reflected).toBe(false);
+    });
   });
 });
 
